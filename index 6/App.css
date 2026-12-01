@@ -1,0 +1,112 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #eef2f7;
+  color: #333;
+  padding: 25px 15px;
+}
+
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Header */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1a3c6e;
+  color: #fff;
+  padding: 15px 22px;
+  border-radius: 10px;
+  margin-bottom: 22px;
+}
+.brand { font-size: 1.3rem; font-weight: bold; color: #ffd166; text-decoration: none; }
+.site-header nav a { color: #fff; text-decoration: none; font-weight: 500; }
+.site-header nav a:hover { color: #ffd166; }
+
+/* Content */
+.content {
+  background: #fff;
+  padding: 28px 30px;
+  border-radius: 10px;
+  min-height: 400px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.page-title { color: #1a3c6e; margin: 0 0 20px; }
+
+/* Post grid */
+.post-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+.post-card {
+  border: 1px solid #e3e9f1;
+  border-radius: 8px;
+  padding: 16px;
+  background: #fbfcfe;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.post-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.post-card h2 {
+  font-size: 1rem;
+  color: #1a3c6e;
+  margin: 0 0 8px;
+  text-transform: capitalize;
+}
+.post-link { text-decoration: none; }
+.post-card p { font-size: 0.85rem; color: #666; margin: 0 0 10px; }
+.read-more {
+  font-size: 0.82rem;
+  color: #c62828;
+  text-decoration: none;
+  font-weight: 600;
+}
+.read-more:hover { text-decoration: underline; }
+
+/* Detail page */
+.back-link {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: #1a3c6e;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.back-link:hover { text-decoration: underline; }
+.post-detail h1 {
+  color: #1a3c6e;
+  font-size: 1.6rem;
+  margin: 0 0 6px;
+  text-transform: capitalize;
+}
+.post-id { font-size: 0.8rem; color: #8a94a6; margin-bottom: 18px; }
+.post-body {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #444;
+  white-space: pre-line;
+}
+
+/* Status messages */
+.status { text-align: center; font-size: 0.95rem; color: #555; padding: 30px 0; }
+.status.error { color: #c62828; }
+
+/* 404 */
+.not-found { text-align: center; color: #c62828; }
+
+/* Footer */
+.site-footer {
+  text-align: center;
+  margin-top: 22px;
+  font-size: 0.82rem;
+  color: #8a94a6;
+}

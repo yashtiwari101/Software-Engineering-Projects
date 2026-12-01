@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ABC College - Home</title>
+  <style>
+    /* ---------- Global Reset ---------- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: #ffffff;
+    }
+
+    /* ---------- Header (Flexbox) ---------- */
+    header {
+      background: #1a3c6e;
+      color: #fff;
+      padding: 15px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .logo { font-size: 1.5rem; font-weight: bold; letter-spacing: 1px; }
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+    }
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #ffd166; }
+
+    /* ---------- Hero Section (Flexbox) ---------- */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .hero-text { flex: 1 1 400px; }
+    .hero-text h1 {
+      font-size: 2.2rem;
+      color: #1a3c6e;
+      margin-bottom: 15px;
+    }
+    .hero-text p { margin-bottom: 20px; }
+    .btn {
+      display: inline-block;
+      background: #ffd166;
+      color: #1a3c6e;
+      padding: 10px 22px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: #ffb703; }
+    .hero-img { flex: 1 1 350px; }
+    .hero-img img { width: 100%; border-radius: 12px; display: block; }
+
+    /* ---------- Section Titles ---------- */
+    .section-title {
+      text-align: center;
+      color: #1a3c6e;
+      margin-bottom: 30px;
+      font-size: 1.8rem;
+    }
+
+    /* ---------- Features (CSS Grid) ---------- */
+    .features {
+      max-width: 1100px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+    .card {
+      background: #f4f7fb;
+      padding: 25px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      transition: transform 0.2s;
+    }
+    .card:hover { transform: translateY(-5px); }
+    .card .icon { font-size: 2.5rem; }
+    .card h3 { color: #1a3c6e; margin: 12px 0 8px; }
+
+    /* ---------- Courses (CSS Grid) ---------- */
+    .courses {
+      max-width: 1100px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+    .course-card {
+      background: #ffffff;
+      border: 1px solid #dde4ee;
+      border-left: 5px solid #ffd166;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+    .course-card h3 { color: #1a3c6e; margin-bottom: 8px; }
+    .course-card p { font-size: 0.95rem; }
+
+    /* ---------- Stats Strip (Flexbox) ---------- */
+    .stats {
+      background: #1a3c6e;
+      color: #fff;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 35px 20px;
+      margin-top: 50px;
+    }
+    .stat { text-align: center; }
+    .stat h3 { font-size: 2rem; color: #ffd166; }
+    .stat p { font-size: 0.95rem; }
+
+    /* ---------- Footer ---------- */
+    footer {
+      background: #0f2342;
+      color: #ccc;
+      text-align: center;
+      padding: 20px;
+    }
+    footer a { color: #ffd166; text-decoration: none; }
+
+    /* ================= MEDIA QUERIES ================= */
+
+    /* Tablet & small screens */
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        margin: 30px auto;
+      }
+      .hero-text h1 { font-size: 1.7rem; }
+      .nav-links { gap: 15px; }
+      .nav-links a { font-size: 0.9rem; }
+      .section-title { font-size: 1.5rem; }
+    }
+
+    /* Mobile screens */
+    @media (max-width: 480px) {
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav-links {
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .hero-text h1 { font-size: 1.4rem; }
+      .stats { flex-direction: column; }
+      .card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">🎓 ABC College</div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <h1>Welcome to ABC College of Science &amp; Technology</h1>
+      <p>Empowering students with knowledge, skills, and innovation. Join us to shape a brighter future.</p>
+      <a href="#courses" class="btn">Explore Courses</a>
+    </div>
+    <div class="hero-img">
+      <img src="https://via.placeholder.com/600x400?text=College+Campus" alt="College Campus">
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" id="about">
+    <h2 class="section-title">Why Choose Us?</h2>
+    <div class="features-grid">
+      <div class="card">
+        <div class="icon">📚</div>
+        <h3>Quality Education</h3>
+        <p>Experienced faculty and an industry-aligned curriculum for holistic learning.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🔬</div>
+        <h3>Modern Labs</h3>
+        <p>State-of-the-art laboratories and research facilities for hands-on experience.</p>
+      </div>
+      <div class="card">
+        <div class="icon">💼</div>
+        <h3>Placement Support</h3>
+        <p>Dedicated placement cell with strong industry connections and internships.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Courses Section -->
+  <section class="courses" id="courses">
+    <h2 class="section-title">Our Courses</h2>
+    <div class="features-grid">
+      <div class="course-card">
+        <h3>BCA</h3>
+        <p>Bachelor of Computer Applications – a 3-year program focused on software development.</p>
+      </div>
+      <div class="course-card">
+        <h3>B.Sc. Computer Science</h3>
+        <p>A 3-year program covering programming, databases, networking, and web technologies.</p>
+      </div>
+      <div class="course-card">
+        <h3>M.Sc. IT</h3>
+        <p>A 2-year postgraduate program for advanced study in information technology.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats">
+    <div class="stat">
+      <h3>25+</h3>
+      <p>Years of Excellence</p>
+    </div>
+    <div class="stat">
+      <h3>5000+</h3>
+      <p>Students Enrolled</p>
+    </div>
+    <div class="stat">
+      <h3>120+</h3>
+      <p>Expert Faculty</p>
+    </div>
+    <div class="stat">
+      <h3>95%</h3>
+      <p>Placement Rate</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <p>© 2025 ABC College of Science &amp; Technology</p>
+    <p>Email: <a href="mailto:info@abccollege.edu">info@abccollege.edu</a> | Phone: +91-12345-67890</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration Form</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #eef2f7;
+      margin: 0;
+      padding: 30px 15px;
+      color: #333;
+    }
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 30px 35px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+    }
+    h2 {
+      text-align: center;
+      color: #1a3c6e;
+      margin-bottom: 25px;
+    }
+    .form-group { margin-bottom: 16px; }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+    }
+    input[type="text"], input[type="password"], select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #c8d2e0;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input[type="text"]:focus, input[type="password"]:focus, select:focus {
+      border-color: #1a3c6e;
+    }
+    .radio-group, .check-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      font-size: 0.92rem;
+    }
+    .radio-group label, .check-group label {
+      font-weight: normal;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    /* Inline error message styling */
+    .error {
+      display: block;
+      color: #d32f2f;
+      font-size: 0.8rem;
+      margin-top: 4px;
+      min-height: 16px;
+    }
+    button {
+      padding: 10px 22px;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-submit {
+      background: #1a3c6e;
+      color: #fff;
+      margin-right: 10px;
+    }
+    .btn-submit:hover { background: #142c52; }
+    .btn-reset {
+      background: #e0e6ef;
+      color: #333;
+    }
+    .btn-reset:hover { background: #cdd7e5; }
+    #successMsg {
+      display: none;
+      margin-top: 20px;
+      padding: 15px;
+      background: #e7f6ec;
+      border-left: 5px solid #2e7d32;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Student Registration Form</h2>
+
+    <form id="regForm" novalidate>
+
+      <!-- Full Name -->
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="Enter your full name">
+        <span class="error" id="nameErr"></span>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="text" id="email" placeholder="example@domain.com">
+        <span class="error" id="emailErr"></span>
+      </div>
+
+      <!-- Phone -->
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="text" id="phone" placeholder="10-digit mobile number">
+        <span class="error" id="phoneErr"></span>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password"
+               placeholder="Min 8 chars, upper, lower, digit, symbol">
+        <span class="error" id="passwordErr"></span>
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="form-group">
+        <label for="confirm">Confirm Password</label>
+        <input type="password" id="confirm" placeholder="Re-enter your password">
+        <span class="error" id="confirmErr"></span>
+      </div>
+
+      <!-- Gender (radio buttons) -->
+      <div class="form-group">
+        <label>Gender</label>
+        <div class="radio-group">
+          <label><input type="radio" name="gender" value="Male"> Male</label>
+          <label><input type="radio" name="gender" value="Female"> Female</label>
+          <label><input type="radio" name="gender" value="Other"> Other</label>
+        </div>
+        <span class="error" id="genderErr"></span>
+      </div>
+
+      <!-- Hobbies (checkboxes) -->
+      <div class="form-group">
+        <label>Hobbies (select at least one)</label>
+        <div class="check-group">
+          <label><input type="checkbox" name="hobby" value="Reading"> Reading</label>
+          <label><input type="checkbox" name="hobby" value="Sports"> Sports</label>
+          <label><input type="checkbox" name="hobby" value="Music"> Music</label>
+          <label><input type="checkbox" name="hobby" value="Coding"> Coding</label>
+        </div>
+        <span class="error" id="hobbyErr"></span>
+      </div>
+
+      <!-- Country (dropdown) -->
+      <div class="form-group">
+        <label for="country">Country</label>
+        <select id="country">
+          <option value="">-- Select Country --</option>
+          <option value="India">India</option>
+          <option value="USA">USA</option>
+          <option value="UK">UK</option>
+          <option value="Canada">Canada</option>
+          <option value="Australia">Australia</option>
+        </select>
+        <span class="error" id="countryErr"></span>
+      </div>
+
+      <!-- Terms -->
+      <div class="form-group">
+        <label style="font-weight:normal;">
+          <input type="checkbox" id="terms"> I accept the Terms and Conditions
+        </label>
+        <span class="error" id="termsErr"></span>
+      </div>
+
+      <button type="submit" class="btn-submit">Register</button>
+      <button type="reset" class="btn-reset" id="resetBtn">Reset</button>
+    </form>
+
+    <div id="successMsg"></div>
+  </div>
+
+  <script>
+    /* ---------------- Helper functions ---------------- */
+    function showError(id, message) {
+      document.getElementById(id).textContent = message;
+    }
+    function clearError(id) {
+      document.getElementById(id).textContent = '';
+    }
+
+    /* ---------------- Field validators ---------------- */
+
+    function validateName() {
+      var value = document.getElementById('name').value.trim();
+      if (value === '') {
+        showError('nameErr', 'Full name is required.');
+        return false;
+      }
+      if (!/^[A-Za-z\s]{3,}$/.test(value)) {
+        showError('nameErr', 'Name must be at least 3 characters and contain only letters and spaces.');
+        return false;
+      }
+      clearError('nameErr');
+      return true;
+    }
+
+    function validateEmail() {
+      var value = document.getElementById('email').value.trim();
+      if (value === '') {
+        showError('emailErr', 'Email address is required.');
+        return false;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) {
+        showError('emailErr', 'Email must be in the format name@example.com.');
+        return false;
+      }
+      clearError('emailErr');
+      return true;
+    }
+
+    function validatePhone() {
+      var value = document.getElementById('phone').value.trim();
+      if (value === '') {
+        showError('phoneErr', 'Phone number is required.');
+        return false;
+      }
+      if (!/^[0-9]{10}$/.test(value)) {
+        showError('phoneErr', 'Phone number must be exactly 10 digits.');
+        return false;
+      }
+      clearError('phoneErr');
+      return true;
+    }
+
+    function validatePassword() {
+      var value = document.getElementById('password').value;
+      if (value === '') {
+        showError('passwordErr', 'Password is required.');
+        return false;
+      }
+      if (value.length < 8) {
+        showError('passwordErr', 'Password must be at least 8 characters long.');
+        return false;
+      }
+      if (!/(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9])/.test(value)) {
+        showError('passwordErr', 'Password must contain an uppercase letter, a lowercase letter, a digit and a special character.');
+        return false;
+      }
+      clearError('passwordErr');
+      return true;
+    }
+
+    function validateConfirm() {
+      var pass = document.getElementById('password').value;
+      var conf = document.getElementById('confirm').value;
+      if (conf === '') {
+        showError('confirmErr', 'Please confirm your password.');
+        return false;
+      }
+      if (pass !== conf) {
+        showError('confirmErr', 'Passwords do not match.');
+        return false;
+      }
+      clearError('confirmErr');
+      return true;
+    }
+
+    function validateGender() {
+      var selected = document.querySelector('input[name="gender"]:checked');
+      if (!selected) {
+        showError('genderErr', 'Please select a gender.');
+        return false;
+      }
+      clearError('genderErr');
+      return true;
+    }
+
+    function validateHobbies() {
+      var checked = document.querySelectorAll('input[name="hobby"]:checked');
+      if (checked.length === 0) {
+        showError('hobbyErr', 'Please select at least one hobby.');
+        return false;
+      }
+      clearError('hobbyErr');
+      return true;
+    }
+
+    function validateCountry() {
+      var value = document.getElementById('country').value;
+      if (value === '') {
+        showError('countryErr', 'Please select a country.');
+        return false;
+      }
+      clearError('countryErr');
+      return true;
+    }
+
+    function validateTerms() {
+      if (!document.getElementById('terms').checked) {
+        showError('termsErr', 'You must accept the Terms and Conditions.');
+        return false;
+      }
+      clearError('termsErr');
+      return true;
+    }
+
+    /* ---------------- Attach blur + input listeners ---------------- */
+
+    document.getElementById('name').addEventListener('blur', validateName);
+    document.getElementById('email').addEventListener('blur', validateEmail);
+    document.getElementById('phone').addEventListener('blur', validatePhone);
+    document.getElementById('password').addEventListener('blur', validatePassword);
+    document.getElementById('confirm').addEventListener('blur', validateConfirm);
+    document.getElementById('country').addEventListener('blur', validateCountry);
+
+    /* Clear an error as soon as the user starts typing again */
+    var liveFields = ['name', 'email', 'phone', 'password', 'confirm'];
+    liveFields.forEach(function (fieldId) {
+      document.getElementById(fieldId).addEventListener('input', function () {
+        clearError(fieldId + 'Err');
+      });
+    });
+
+    /* ---------------- Form submit handler ---------------- */
+
+    document.getElementById('regForm').addEventListener('submit', function (event) {
+      event.preventDefault();   // stop the default page reload
+
+      var isValid = validateName();
+      isValid = validateEmail()    && isValid;
+      isValid = validatePhone()    && isValid;
+      isValid = validatePassword() && isValid;
+      isValid = validateConfirm()  && isValid;
+      isValid = validateGender()   && isValid;
+      isValid = validateHobbies()  && isValid;
+      isValid = validateCountry()  && isValid;
+      isValid = validateTerms()    && isValid;
+
+      var successBox = document.getElementById('successMsg');
+
+      if (isValid) {
+        var gender = document.querySelector('input[name="gender"]:checked').value;
+        var hobbies = [];
+        document.querySelectorAll('input[name="hobby"]:checked').forEach(function (cb) {
+          hobbies.push(cb.value);
+        });
+
+        successBox.style.display = 'block';
+        successBox.innerHTML =
+          '<strong>✔ Registration Successful!</strong><br>' +
+          'Name: ' + document.getElementById('name').value.trim() + '<br>' +
+          'Email: ' + document.getElementById('email').value.trim() + '<br>' +
+          'Phone: ' + document.getElementById('phone').value.trim() + '<br>' +
+          'Gender: ' + gender + '<br>' +
+          'Hobbies: ' + hobbies.join(', ') + '<br>' +
+          'Country: ' + document.getElementById('country').value;
+
+        this.reset();   // clear all fields after successful submission
+      } else {
+        successBox.style.display = 'none';
+      }
+    });
+
+    /* ---------------- Reset button clears all errors ---------------- */
+
+    document.getElementById('resetBtn').addEventListener('click', function () {
+      document.querySelectorAll('.error').forEach(function (span) {
+        span.textContent = '';
+      });
+      document.getElementById('successMsg').style.display = 'none';
+    });
+  </script>
+</body>
+</html>

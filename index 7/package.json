@@ -1,0 +1,12 @@
+{
+  "name": "feedback-api",
+  "version": "1.0.0",
+  "description": "Express feedback system with JSON file storage",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

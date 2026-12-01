@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Dashboard</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      min-height: 100vh;
+      margin: 0;
+      padding: 35px 15px;
+      color: #fff;
+    }
+    .container { max-width: 560px; margin: 0 auto; }
+    h1 { text-align: center; font-size: 1.7rem; margin-bottom: 22px; }
+
+    /* Search bar */
+    #searchForm { display: flex; gap: 10px; margin-bottom: 20px; }
+    #cityInput {
+      flex: 1;
+      padding: 12px 15px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      outline: none;
+    }
+    #searchForm button {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      background: #ffd166;
+      color: #1e3c72;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    #searchForm button:hover { background: #ffb703; }
+
+    /* State panels */
+    #loading, #error {
+      display: none;
+      text-align: center;
+      padding: 14px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-size: 0.95rem;
+    }
+    #loading { background: rgba(255,255,255,0.15); }
+    #error   { background: #c62828; }
+
+    /* Weather card */
+    #weatherCard {
+      display: none;
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(6px);
+      border-radius: 14px;
+      padding: 25px;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    #weatherCard h2 { margin: 0 0 4px; font-size: 1.5rem; }
+    #weatherCard .country { font-size: 0.9rem; opacity: 0.8; margin-bottom: 12px; }
+    #weatherCard .temp { font-size: 3rem; font-weight: bold; color: #ffd166; }
+    #weatherCard .condition { font-size: 1.05rem; margin-bottom: 18px; }
+    .details {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 15px;
+    }
+    .detail-box {
+      background: rgba(255,255,255,0.12);
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+    }
+    .detail-box strong { display: block; font-size: 1rem; margin-top: 4px; }
+
+    /* Recent searches */
+    .recent-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+    #clearBtn {
+      background: none;
+      border: 1px solid rgba(255,255,255,0.5);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    #clearBtn:hover { background: rgba(255,255,255,0.15); }
+    #recentList { display: flex; flex-wrap: wrap; gap: 9px; }
+    .chip {
+      background: rgba(255,255,255,0.2);
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      border: none;
+      color: #fff;
+      transition: background 0.2s;
+    }
+    .chip:hover { background: rgba(255,255,255,0.35); }
+
+    @media (max-width: 480px) {
+      .details { grid-template-columns: 1fr; }
+      #searchForm { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>🌤️ Weather Dashboard</h1>
+
+    <!-- Search form -->
+    <form id="searchForm">
+      <input type="text" id="cityInput" placeholder="Enter a city name (e.g. Mumbai)">
+      <button type="submit">Search</button>
+    </form>
+
+    <!-- State panels -->
+    <div id="loading">⏳ Fetching weather data…</div>
+    <div id="error"></div>
+
+    <!-- Weather card -->
+    <div id="weatherCard">
+      <h2 id="wCity">—</h2>
+      <div class="country" id="wCountry"></div>
+      <div class="temp" id="wTemp">—</div>
+      <div class="condition" id="wCondition">—</div>
+      <div class="details">
+        <div class="detail-box">Feels Like<strong id="wFeels">—</strong></div>
+        <div class="detail-box">Humidity<strong id="wHumidity">—</strong></div>
+        <div class="detail-box">Wind Speed<strong id="wWind">—</strong></div>
+      </div>
+    </div>
+
+    <!-- Recent searches -->
+    <div class="recent-header">
+      <span>Recent Searches</span>
+      <button id="clearBtn">Clear history</button>
+    </div>
+    <div id="recentList"></div>
+  </div>
+
+  <script>
+    /* ---------------- Constants ---------------- */
+    const GEO_URL   = 'https://geocoding-api.open-meteo.com/v1/search';
+    const WEATHER_URL = 'https://api.open-meteo.com/v1/forecast';
+    const STORAGE_KEY = 'weatherRecentSearches';
+    const MAX_RECENT  = 5;
+
+    /* ---------------- DOM references ---------------- */
+    const form      = document.getElementById('searchForm');
+    const input     = document.getElementById('cityInput');
+    const loadingEl = document.getElementById('loading');
+    const errorEl   = document.getElementById('error');
+    const cardEl    = document.getElementById('weatherCard');
+    const recentEl  = document.getElementById('recentList');
+
+    /* ---------------- Weather code mapping ---------------- */
+    function weatherCodeToText(code) {
+      if (code === 0)                  return 'Clear sky ☀️';
+      if (code >= 1 && code <= 3)      return 'Partly cloudy ⛅';
+      if (code === 45 || code === 48)  return 'Fog 🌫️';
+      if (code >= 51 && code <= 57)    return 'Drizzle 🌦️';
+      if (code >= 61 && code <= 67)    return 'Rain 🌧️';
+      if (code >= 71 && code <= 77)    return 'Snow ❄️';
+      if (code >= 80 && code <= 82)    return 'Rain showers 🌧️';
+      if (code >= 95)                  return 'Thunderstorm ⛈️';
+      return 'Unknown';
+    }
+
+    /* ---------------- localStorage helpers ---------------- */
+    function saveRecent(name, country) {
+      let list = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      // remove duplicate of the same city
+      list = list.filter(function (item) {
+        return item.name.toLowerCase() !== name.toLowerCase();
+      });
+      list.unshift({ name: name, country: country });   // newest first
+      list = list.slice(0, MAX_RECENT);                 // keep only 5
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function loadRecent() {
+      const list = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      recentEl.innerHTML = '';
+
+      if (list.length === 0) {
+        recentEl.innerHTML = '<span style="opacity:0.7;font-size:0.85rem;">No recent searches yet.</span>';
+        return;
+      }
+
+      list.forEach(function (item) {
+        const chip = document.createElement('button');
+        chip.className = 'chip';
+        chip.textContent = item.name + (item.country ? ', ' + item.country : '');
+        chip.addEventListener('click', function () {
+          input.value = item.name;
+          searchCity(item.name);
+        });
+        recentEl.appendChild(chip);
+      });
+    }
+
+    /* ---------------- Main function ---------------- */
+    async function searchCity(city) {
+      if (!city) {
+        errorEl.textContent = 'Please enter a city name.';
+        errorEl.style.display = 'block';
+        return;
+      }
+
+      // Loading state
+      loadingEl.style.display = 'block';
+      errorEl.style.display   = 'none';
+      cardEl.style.display    = 'none';
+
+      try {
+        /* --- Step 1: Geocoding (city name -> latitude/longitude) --- */
+        const geoResponse = await fetch(
+          GEO_URL + '?name=' + encodeURIComponent(city) + '&count=1&language=en&format=json'
+        );
+        if (!geoResponse.ok) throw new Error('Geocoding request failed');
+
+        const geoData = await geoResponse.json();
+        if (!geoData.results || geoData.results.length === 0) {
+          throw new Error('City not found. Please check the spelling.');
+        }
+
+        const place = geoData.results[0];
+
+        /* --- Step 2: Forecast (latitude/longitude -> weather) --- */
+        const weatherResponse = await fetch(
+          WEATHER_URL +
+          '?latitude=' + place.latitude +
+          '&longitude=' + place.longitude +
+          '&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code'
+        );
+        if (!weatherResponse.ok) throw new Error('Weather request failed');
+
+        const weatherData = await weatherResponse.json();
+        const current = weatherData.current;
+
+        /* --- Step 3: Render the card --- */
+        document.getElementById('wCity').textContent    = place.name;
+        document.getElementById('wCountry').textContent =
+          [place.admin1, place.country].filter(Boolean).join(', ');
+        document.getElementById('wTemp').textContent     = current.temperature_2m + ' °C';
+        document.getElementById('wFeels').textContent    = current.apparent_temperature + ' °C';
+        document.getElementById('wHumidity').textContent = current.relative_humidity_2m + ' %';
+        document.getElementById('wWind').textContent     = current.wind_speed_10m + ' km/h';
+        document.getElementById('wCondition').textContent =
+          weatherCodeToText(current.weather_code);
+
+        cardEl.style.display = 'block';
+
+        /* --- Step 4: Save to localStorage and refresh chips --- */
+        saveRecent(place.name, place.country);
+        loadRecent();
+
+      } catch (err) {
+        errorEl.textContent = '⚠️ ' + err.message;
+        errorEl.style.display = 'block';
+      } finally {
+        loadingEl.style.display = 'none';
+      }
+    }
+
+    /* ---------------- Event listeners ---------------- */
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      searchCity(input.value.trim());
+    });
+
+    document.getElementById('clearBtn').addEventListener('click', function () {
+      localStorage.removeItem(STORAGE_KEY);
+      loadRecent();
+    });
+
+    /* ---------------- On page load ---------------- */
+    window.addEventListener('load', function () {
+      loadRecent();
+      const list = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      if (list.length > 0) {
+        input.value = list[0].name;
+        searchCity(list[0].name);   // restore last viewed city
+      }
+    });
+  </script>
+</body>
+</html>
